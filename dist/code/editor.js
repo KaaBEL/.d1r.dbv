@@ -4365,13 +4365,14 @@ Tool.Tab.addItem("Load", function setup(tab, _x, _y) {
 /\$ins;/g, " c-15a4,0,-272f,118b,-272f,272f v9005 c0,15a4,118b,272f,272f,272\
 f h8e1d c15a4,0,272f,-118b,272f,-272f v-9005 c0,-15a4,-118b,-272f,-272f,-272\
 f z"));
-Tool.list.push(new Tool("Trackpad", "M3aa11Ud53 c2f6dKP5dfM672P5dfP5df v201f\
-e c0Mf6d[2672P5df[55dfP5df l-35423[2f4 c-2f6dK[55df[2672[55df[55df c0KK[18e0\
-8K[1d5b1 c0[1544K[295eK[295e c0[2f6dM672[55dfP5df[55df z M3edfM8846 c24KL58a\
-0KLa549K cbf0KL2d7S02L2d7L455 c2M7afSRc18SS1c3 c0XceV31L900L900L900 cdceKL90\
-0[b31L900[1900 c0[1dK[5f74K[8138 c0[ef9Rfd[14d6L1ed[14e1 cc067KL85f1KL861cK \
-cdceKL900[b31L900[1900 c0[dce[b31[1900[1900[1900 c-57K[381dcK[38233K c-dceK[\
-1900V31[1900L900 c0XceV31L900L900L900 z", function init(_x, _y) {
+Tool.list.push(new Tool("Trackpad", "M55eeN5b0b c-2f6dK[55df[2672[55df[55df \
+v-201fe c0[2f6dM672[55dfP5df[55df l35423Mf4 c2f6dKP5dfM672P5dfP5df v1ff10 c0\
+Mf6d[2672P5df[55dfP5df z M2ec00L8019 h-3d49 c-bf0K[12d7[802[12d7[1455 v-81c3\
+ c0[dce[b31[1900[1900[1900 c-dceK[1900V31[1900L900 v8138 c0Yf9[7fdL4d6[11edL\
+4e1 h-c800 c-bf0K[12d7[802[12d7[1455 v-81c3 c0[dce[b31[1900[1900[1900 c-dceK\
+[1900V31[1900L900 v8138 c0Yf9[7fdL4d6[11edL4e1 h-feccM1c c-dceK[1900V31[1900\
+L900 c0XceV31L900L900L900 h38233 cdceKL900[b31L900[1900 c0[dce[b31[1900[1900\
+[1900 z", function init(_x, _y) {
   var tool = Tool.get("Trackpad"), mode = juhus.get("wheelScore") > 31;
   juhus.set("wheelScore", (mode = !mode) ? 32 : 0);
   tool && (tool.color = mode ?
