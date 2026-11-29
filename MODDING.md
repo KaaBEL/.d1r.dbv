@@ -1,4 +1,4 @@
-<!-- v.0.2.49 -->
+<!-- v.0.2.50 -->
 1. [Shittalk](#shittalk)
 2. [Codebase structure](#codebase-structure)
     1. [editor.html](#editorhtml)
@@ -53,3 +53,19 @@ Editor.loadTextures();
 
 ## Basic setup
 On my PC localhost is ran for http://localhost:5500/.d1r.dbv/dist/editor.html?debug&http:=.localhost:8158&debug_feature=none&no=info
+
+Alternatively code.js can be used with node from repository root as CommonJS like: node_ship.js
+```js
+var Dbve = require("./dist/code/code.js"), Ship = Dbve.Ship, ship = Dbve.ship;
+
+var node_ship = Ship.fromObject({});
+console.log(node_ship.toJSON());
+```
+or as ES Modules like: node_ship.mjs
+```js
+import { default as d1r } from "./dist/code/code.js";
+
+var ship = d1r.Ship.fromObject({});
+console.log(ship.toJSON());
+```
+or optianally you can load `"./dist/code/alphalunar.js"` instead of `code.js` and use existing or add your experimental scripts to DBVE.

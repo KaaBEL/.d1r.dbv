@@ -2,7 +2,7 @@
 /// <reference path="./defs.d.ts" />
 "use strict";
 /** @readonly */
-var version_code_js = "v.0.2.49";
+var version_code_js = "v.0.2.50";
 /** 3h_  @TODO check @see {Ship.VERSION}  Read FUN FACTS below: */
 // NOTE: 3 options to modify and/or contribute are:
 // A) download and edit source files localy
@@ -2781,7 +2781,7 @@ Bin.Utf8.toString = Bin.Utf8.prototype.toString;
  * @typedef {keyof typeof Color.ID|""|null} Colors
  * @typedef {{connectionGroup?:number,actionGroups?:number,layer?:number,
  * defaultEnabled?:boolean,nonInteractable?:boolean,controls?:number[],
- * settings?:[unknown,number,number,string]}} MsBlockProps
+ * settings?:[unknown,number,number,string],logicInputs:any[]}} MsBlockProps
  * @typedef {{customParameter?:(number|string|[number,number,number,number]
  * )[],nodeIndex?:number[],weldGroup?:number,dr0_3size?:number[]}&
  * MsBlockProps} BlockProps
@@ -6044,8 +6044,8 @@ teractable|ComponentSettings|Rotation|rotFlip|MirVert|MirHor)$");
       (optional = properties).invalidName = obj.ID;
       if (adjust && ("" + obj.ID).slice(0, 9) === "Decolayer" &&
         "layer" in properties)
-    /** @TODO ts-expect-error I couldn't possibly do more of a workaround */
-        return allParts.pop();
+    /** @TODO @ts-expect-error I couldn't possibly do more of a workaround */
+        return allParts.pop() || new Block("", [0, 0, 0], [0, !0, 0]);
     }
     "color" in obj ? handleColor(obj.color) : "color" in properties &&
         handleColor(properties.color);
@@ -6054,6 +6054,7 @@ teractable|ComponentSettings|Rotation|rotFlip|MirVert|MirHor)$");
       new Block(name, position, rotation, optional);
   }
   var name = typeof o.Name == "string" ? o.Name : "Modular Spaceship",
+    /** @type {Block[]} */
     allParts = o.Parts instanceof Array ? o.Parts.map(decodeRaw) : [],
     moreParts = o.UncompressedParts,
     /** @type {{p:XYZPosition,r:Rotation}} */
@@ -6104,6 +6105,20 @@ teractable|ComponentSettings|Rotation|rotFlip|MirVert|MirHor)$");
     } catch (err) {
       console.error("Decoding CompressedParts:", err);
     }
+  // allParts.forEach(function (part) {
+  //   /** @type {(a:Block,b:Block)=>number} */
+  //   function orderPositions(a, b) {
+  //     return a.position[1] === b.position[1] ?
+  //       a.position[2] - b.position[2] :
+  //       a.position[1] - b.position[1];
+  //   }
+  //   /** ordered by positions @see {orderPositions} */
+  //   var ordered = allParts.slice().sort(orderPositions);
+  //   for (var i = (part.properties.logicInputs || []).length; i-- > 0;) {
+  //     HERE implement binary search for connected block position
+  //   }
+  //   CONTINUE? Logic.addLogic(part.internalName, part.properties, logics, all);
+  // });
   var spaceship = new Ship(name, [0, -1], Ship.dateTime(), allParts);
   if ("BuildCost" in spaceship)
     spaceship.prop = {BuildCost: spaceship.BuildCost};

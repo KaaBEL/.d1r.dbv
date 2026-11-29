@@ -2,7 +2,7 @@
 /// <reference path="./code.js" />
 "use strict";
 /** @readonly */
-var version_editor_js = "v.0.2.49";
+var version_editor_js = "v.0.2.50";
 /** 3h_ @TODO check @see {Editor} for assignment without saveSettings */
 /** @param {string} data */
 var tN = function (data) {
@@ -3121,17 +3121,19 @@ ded at bottom.\n\nFINISHED READING\nNow so you are familiar with the basics,\
  no=info URL parameter ca be used to skip Welcome message if it gets annoyin\
 g, as for example https://kaabel.github.io/.d1r.dbv/editor.html?funmode&no=i\
 nfo to skip it.\n");
-// DBVE contributors:
-// Thanks to Beau for Deltarealm and Droneboi: Conquest (and prior releases)
-// and Thanks to EnganK for Modular Spaceships that DBVE is made
-// for.
-// Thanks to contributors:
-//   KKJKJH for blocks texture sources
-//   Brothernova for being the alpha tester
-//   EnganK and Thawzin for consulting UI
+// Thanks to EnganK for Modular Spaceships and Thanks to Beau for
+// Deltarealm, Droneboi, Hardspace and Droneboi: Conquest (and prior
+// releases) that DBVE is made for.
+// Thanks to the contributors:
+// - KKJKJH for blocks texture sources and feedback
+// <!-- Larmbs almost became the code contributor -->
+// - Brothernova for being the alpha tester
+// - EnganK for consulting UI and fueling development
 // Also thank to cacat9999 for sharing block capacity/use stats from source
-// code in Discord, you all for using DBVE, your feedback, and db
-// suggestions to take inspiration from.
+// code in Discord, Senkl writing about DBVE in The Frozen Chronicles,
+// Toasty for collaboration on workshop webpage and other, thawzin for
+// consultnig UI, you all for using DBVE, your feedback,
+// and db/MS suggestions to take inspiration from.
 
 Command.goHome = (function () {
   /** DefaultUI properties might are not initialized initially
@@ -3356,15 +3358,16 @@ Tool.drawPathRc = function (tool, size) {
   var rX = 0, rY = 0, x = 0, y = 0;
   tool.icon.split(" ").map(function (e, i) {
     var c = e[0].toUpperCase();
-    var params = e.slice(1).split(",").map(e.charCodeAt(0) & 32 ?
-      function (e, i) {
-          var n = parseParam(e);
-          return i & 1 || c === "V" ? y = rY + n : x = rX + n;
-        } :
-      function (e, i) {
-          var n = parseParam(e);
-          return i & 1 ? y = n : x = n;
-        });
+    var params = e.slice(1).replace(/[K-Z\[]/g, function (m) {
+      return "," + "0123456789abcdef-"[m.charCodeAt(0) - 75];
+    }).split(",").map(
+      e.charCodeAt(0) & 32 ? function (e, i) {
+        var n = parseParam(e);
+        return i & 1 || c === "V" ? y = rY + n : x = rX + n;
+      } : function (e, i) {
+        var n = parseParam(e);
+        return i & 1 ? y = n : x = n;
+      });
     if (!e.length)
       return console.error("No command at: " + i + "th \" \"");
     var c = e[0].toUpperCase(), cmd = ctxCommands[c];
@@ -3706,39 +3709,34 @@ ground-color: rgba(13, 33, 55, .8);color: #bbccdd;overflow-y: scroll;scrollb\
 ar-width: none;-ms-overflow-style: none;font-size: 24px;", "");
 Tool.Tab.addCss("width: 0px;background: transparent;", ".tool-tab::-webkit-s\
 crollbar");
-Tool.list.push(new Tool("Tune", "M4a4,24265 c51,2f0,273,ad3,931,f85 c8da,714\
-,103d,642,13d7,615 c1ea0,-178,3dbe,974,552e,20cc c2c36,2c08,2c5b,7392,53,9fc\
-9 c-867,7af,-a8f,ddf,-b1e,1559 c-1ef,7c7,317,107b,4f9,1362 c8b3,d64,146d,1a9\
-e,26e0,2d98 c1373,1401,1fab,1b72,306a,2858 c257,1cd,965,5e8,117b,472 cb43,-1\
-45,fe6,-715,1251,-9c1 c1495,-16ba,324a,-250c,535e,-252b c3e66,-39,712a,322e,\
-7163,7095 c0,5d4,92,c04,744,16f2 c424,6dc,dcc,9ca,113d,a29 c0,0,20fd,324,376\
-c,329 c16ff,4,3469,-26b,419e,-41d c2ee,-60,ad3,-273,f85,-932 c713,-8da,641,-\
-103e,614,-13d7 c-17a,-1ea0,971,-3dbf,20c7,-5530 c2c06,-2c39,7390,-2c62,9fc9,\
--5c cd1,d0,7c5,9ed,129d,bf5 cf64,225,1922,-777,1922,-777 cfb8,-cc5,1805,-12c\
-7,2cc2,-284c c147d,-1543,199b,-1c93,253a,-2b8e c1cf,-255,5f0,-960,481,-1177 \
-c-13b,-b44,-707,-fec,-9b1,-1259 c-16a8,-14a8,-24e1,-3269,-24e3,-537e c-3,-3e\
-66,328f,-70ff,70f6,-7102 c977,b9,1148,-196,16f8,-677 c6e0,-41e,9d5,-e7d,a37,\
--11ed c0,0,31b,-2617,2d7,-42b0 c-3b,-196d,-129,-24ee,-393,-37ce c-60,-2ee,-2\
-72,-ad3,-930,-f86 c-8d9,-714,-103d,-643,-13d7,-617 c-1ea0,176,-3dbd,-979,-55\
-2c,-20d2 c-2c33,-2c0b,-2c53,-7395,-47,-9fc9 c699,-5e0,a90,-dde,b20,-1558 c1f\
-0,-7c6,-2d2,-10ac,-4f8,-1362 c-1b2d,-2241,-31ad,-36cb,-5683,-5516 c-242,-1e7\
-,-914,-5f0,-112b,-482 c-b44,13b,-fec,706,-125a,9b0 c-14a9,16a7,-326c,24de,-5\
-380,24de c-3e66,0,-70fc,-3295,-70fc,-70fc c0,-693,-24e,-1148,-72f,-16f9 c-41\
-d,-6e0,-dc9,-9aa,-1134,-a38 c-dca,-23e,-2664,-437,-3d26,-41a c-1714,-90,-28b\
-2,22c,-3d58,4cf c-2ee,5f,-ad3,271,-f86,92f c-715,8d9,-644,103c,-618,13d6 c17\
-4,1ea0,-97c,3dbd,-20d7,552a c-2c0e,2c31,-7398,2c4d,-9fc9,3e c-666,-771,-d25,\
--a91,-149e,-b21 c-7c6,-137,-1168,2cd,-141b,4f7 c0,0,-1a53,123e,-2a8c,2349 c-\
-177b,18a9,-1bbe,1fba,-2a89,32ce c-1cf,255,-5f0,960,-481,1177 c13b,b44,707,fe\
-c,9b1,1259 c16a8,14a8,24e1,326a,24e3,537e c3,3e66,-328f,70ff,-70f6,7102 c-a8\
-d,0,-1148,24f,-16f8,730 c-6e0,41e,-9e9,dc2,-a37,1134 c-19c,1232,-330,1df2,-3\
-b0,37fa c-aa,2277,294,3088,486,4273 z M2fd6e,297fb c0,0,-80e5,-8034,-80e5,-8\
-034 c979,-15f8,eb9,-2e30,eb9,-47a2 c0,-63fe,-510f,-b50d,-b50d,-b50d c-11c2,0\
-,-22ec,28e,-3323,752 c-c13,365,-fcd,129f,-738,1da6 c3c,8e,5938,5b41,5938,5b4\
-1 l-8dc,4b9e l-4af8,93d c0,0,-5c72,-5aa3,-5cb3,-5abf c-6f5,-6c0,-1857,-49d,-\
-1b7f,5b6 c-51f,10c3,-7e1,228f,-7e1,34ff c0,63fe,510f,b50d,b50d,b50d c17f7,0,\
-2ed8,-4a8,43c8,-d1d l8497,8218 c-2dcd,1d59,-6443,2e5d,-9eb3,2e5d c-a2ac,0,-1\
-268b,-83df,-1268b,-1268b c0,-a2ac,83df,-1268b,1268b,-1268b ca2ac,0,1268b,83d\
-f,1268b,1268b c0,36c5,-ef3,6a0d,-28fe,95fc z"));
+Tool.list.push(new Tool("Tune", "M4a4M4265 c51Mf0M73Ud3T31Z85 c8daR14L03dQ42\
+L3d7Q15 c1ea0[178NdbeT74P52eM0cc c2c36Mc08Mc5bR392P3Tfc9 c-867Raf[a8fXdf[b1e\
+L559 c-1efRc7N17L07bOf9L362 c8b3X64L46dLa9eM6e0Md98 c1373L401LfabLb72N06aM85\
+8 c257LcdT65Pe8L17bO72 cb43[145Ze6[715L251[9c1 c1495[16baN24a[250cP35e[252b \
+c3e66[39R12aN22eR163R095 c0Pd4T2W04R44L6f2 c424QdcXccTcaL13dU29 c0KM0fdN24N7\
+6cN29 c16ffON469[26bO19e[41d c2ee[60Ud3[273Z85[932 c713[8daQ41[103eQ14[13d7 \
+c-17a[1ea0T71[3dbfM0c7[5530 c2c06[2c39R390[2c62Tfc9[5c cd1X0Rc5TedL29dVf5 cf\
+64M25L922[777L922[777 cfb8[cc5L805[12c7Mcc2[284c c147d[1543L99b[1c93M53a[2b8\
+e c1cf[255Pf0[960O81[1177 c-13b[b44[707[fec[9b1[1259 c-16a8[14a8[24e1[3269[2\
+4e3[537e c-3[3e66N28f[70ffR0f6[7102 c977V9L148[196L6f8[677 c6e0[41eTd5[e7dU3\
+7[11ed c0KN1b[2617Md7[42b0 c-3b[196d[129[24ee[393[37ce c-60[2ee[272[ad3[930[\
+f86 c-8d9[714[103d[643[13d7[617 c-1ea0L76[3dbd[979[552c[20d2 c-2c33[2c0b[2c5\
+3[7395[47[9fc9 c699[5e0U90[ddeV20[1558 c1f0[7c6[2d2[10ac[4f8[1362 c-1b2d[224\
+1[31ad[36cb[5683[5516 c-242[1e7[914[5f0[112b[482 c-b44L3b[fecR06[125aTb0 c-1\
+4a9L6a7[326cM4de[5380M4de c-3e66K[70fc[3295[70fc[70fc c0[693[24e[1148[72f[16\
+f9 c-41d[6e0[dc9[9aa[1134[a38 c-dca[23e[2664[437[3d26[41a c-1714[90[28b2M2c[\
+3d58Ocf c-2eePf[ad3M71[f86T2f c-715Sd9[644L03c[618L3d6 c174Lea0[97cNdbd[20d7\
+P52a c-2c0eMc31[7398Mc4d[9fc9Ne c-666[771[d25[a91[149e[b21 c-7c6[137[1168Mcd\
+[141bOf7 c0K[1a53L23e[2a8cM349 c-177bL8a9[1bbeLfba[2a89N2ce c-1cfM55[5f0T60[\
+481L177 c13bV44R07ZecTb1L259 c16a8L4a8M4e1N26aM4e3P37e c3Ne66[328fR0ff[70f6R\
+102 c-a8dK[1148M4f[16f8R30 c-6e0O1e[9e9Xc2[a37L134 c-19cL232[330Ldf2[3b0N7fa\
+ c-aaM277M94N088O86O273 z M2fd6eM97fb c0K[80e5[8034[80e5[8034 c979[15f8Yb9[2\
+e30Yb9[47a2 c0[63fe[510f[b50d[b50d[b50d c-11c2K[22ecM8e[3323R52 c-c13N65[fcd\
+L29f[738Lda6 c3cSeP938Pb41P938Pb41 l-8dcOb9e l-4af8T3d c0K[5c72[5aa3[5cb3[5a\
+bf c-6f5[6c0[1857[49d[1b7fPb6 c-51fL0c3[7e1M28f[7e1N4ff c0Q3feP10fV50dV50dV5\
+0d c17f7KMed8[4a8O3c8[d1d l8497S218 c-2dcdLd59[6443Me5d[9eb3Me5d c-a2acK[126\
+8b[83df[1268b[1268b c0[a2acS3df[1268bL268b[1268b ca2acKL268bS3dfL268bL268b c\
+0N6c5[ef3Qa0d[28feT5fc z"));
 Tool.list.push(new Tool("Rotate90", "M13,1ffd8 c0,-16a2,a0,-221b,a0,-26cc c0\
 ,-d1a,94f,-1818,15dd,-1b1c c239,-88,3bbb,-cf6,41df,-e1c c1c6,-54,39b,-81,57a\
 ,-81 cfe9,0,1cd0,c80,1cd0,1bed c0,c8,-13e,173b,-1c4,290a c-1d,3e3,-2c,7cb,-2\
@@ -3769,24 +3767,21 @@ a2 c78f,0,e71,2d2,1395,771 c6c,61,1e3a,1e85,1e42,1e7e c5b73,-5550,d631,-8984\
 }, UDF, function selectionEdit() {
   Edit.rotate(ship, 1);
 }));
-Tool.list.push(new Tool("Skin", "M2b144,2d362 c0,0,-4d72,4e17,-4d7d,4e21 c-6\
-e7,65c,-1048,a45,-1a9c,a45 c-ab5,0,-1464,-433,-1b5c,-afc c-520,-4fd,-454c,-4\
-679,-4a44,-4b4c c-c03,-ba9,-1c66,-12d7,-2e77,-12d7 c-173c,0,-2bb3,be1,-37a5,\
-1de5 c-3b0,590,-9298,df16,-9552,e385 c-1613,23e6,-3db8,3bd6,-6af4,3bd6 c-454\
-b,0,-7d25,-382c,-7d25,-7d78 c0,-26dd,11ca,-499a,2d89,-609e ca03,-84e,edd5,-9\
-d74,f33b,-a153 c10e2,-c1b,1be2,-1fe5,1be2,-3642 c0,-1388,-864,-251b,-15c5,-3\
-14e c-572,-4f7,-44e4,-449f,-475f,-46c5 c-7cd,-6c0,-cb5,-1088,-cb5,-1b69 c0,-\
-9a5,3da,-126d,a2a,-1900 c183,-193,4f49,-4f2a,4f49,-4f2a z M7edc,3b238 c1b9d,\
-0,314d,-145e,314d,-2ffb c0,-1b9d,-1662,-3200,-3200,-3200 c-1b9d,0,-2ffb,15e1\
-,-2ffb,317e c0,1b9d,1511,307c,30ae,307c z M2e440,29ff9 c0,0,111b3,-1140f,112\
-67,-114ca c54f,-583,88e,-ce3,88e,-14fe c0,-7fb,-326,-f41,-851,-14be c-34e,-3\
-82,-3563,-3816,-39d6,-3b78 c-57e,-42d,-c70,-6ab,-13fd,-6ab c-660,0,-c51,1c6,\
--1151,4d8 c-233,159,-712d,4dd6,-712d,4dd6 c0,0,4b83,-6f75,4e90,-7539 c3fc,-6\
-68,5e2,-185b,-4d7,-2330 c-354,-35c,-70d9,-715b,-744c,-74a9 c-5d4,-594,-de0,-\
-8b5,-16c0,-906 c-c44,-70,-26d5,f20,-26d5,f20 c0,0,1181,-18e9,11f2,-2556 c3e,\
--6e8,-21b,-d30,-627,-123c c-1dc,-251,-2951,-2a0d,-2954,-2a10 c-5dd,-5de,-e1d\
-,-95f,-1741,-95f c-969,0,-11e1,3b9,-17c5,9e6 c-1ec,203,-112c8,11207,-112c8,1\
-1207 z"));
+Tool.list.push(new Tool("Skin", "M2b144Md362 c0K[4d72Oe17[4d7dOe21 c-6e7Q5c[\
+1048U45[1a9cU45 c-ab5K[1464[433[1b5c[afc c-520[4fd[454c[4679[4a44[4b4c c-c03\
+[ba9[1c66[12d7[2e77[12d7 c-173cK[2bb3Ve1[37a5Lde5 c-3b0P90[9298Xf16[9552Y385\
+ c-1613M3e6[3db8Nbd6[6af4Nbd6 c-454bK[7d25[382c[7d25[7d78 c0[26ddL1ca[499aMd\
+89[609e ca03[84eYdd5[9d74Z33b[a153 c10e2[c1bLbe2[1fe5Lbe2[3642 c0[1388[864[2\
+51b[15c5[314e c-572[4f7[44e4[449f[475f[46c5 c-7cd[6c0[cb5[1088[cb5[1b69 c0[9\
+a5Nda[126dU2a[1900 c183[193Of49[4f2aOf49[4f2a z M7edcNb238 c1b9dKN14d[145eN1\
+4d[2ffb c0[1b9d[1662[3200[3200[3200 c-1b9dK[2ffbL5e1[2ffbN17e c0Lb9dL511N07c\
+N0aeN07c z M2e440M9ff9 c0KL11b3[1140fL1267[114ca c54f[583S8e[ce3S8e[14fe c0[\
+7fb[326[f41[851[14be c-34e[382[3563[3816[39d6[3b78 c-57e[42d[c70[6ab[13fd[6a\
+b c-660K[c51Lc6[1151Od8 c-233L59[712dOdd6[712dOdd6 c0KOb83[6f75Oe90[7539 c3f\
+c[668Pe2[185b[4d7[2330 c-354[35c[70d9[715b[744c[74a9 c-5d4[594[de0[8b5[16c0[\
+906 c-c44[70[26d5Z20[26d5Z20 c0KL181[18e9L1f2[2556 c3e[6e8[21b[d30[627[123c \
+c-1dc[251[2951[2a0d[2954[2a10 c-5dd[5de[e1d[95f[1741[95f c-969K[11e1Nb9[17c5\
+Te6 c-1ecM03[112c8L1207[112c8L1207 z"));
 Tool.list.push(new Tool("Inventory", "M2400,0 c-12d2,0,-2400,112d,-2400,23ff\
  vda22 c0,12d2,112d,2400,23ff,2400 hda22 c12d2,0,2400,-112d,2400,-2400 v-da2\
 2 c0,-12d2,-112d,-2400,-2400,-2400 z M2400,16666 c-12d2,0,-2400,112d,-2400,2\
@@ -3930,28 +3925,24 @@ Tool.Tab.addItem("Node", function setup(tab, _x, _y) {
 -1e09,1859,-3663,3663,-3663 h81d1 l251bf,-250eb v-81e2 c0,-1e09,1859,-3663,3\
 663,-3663 cb18,0,7b71,0,8944,0 c1e09,0,3663,1859,3663,3663 c0,eac,0,7ff7,0,8\
 9f4 c0,1e09,-1859,3663,-3663,3663 h-81b3 z"));
-Tool.list.push(new Tool("History", "Mc400,0 c-238d,0,-4400,2072,-4400,4400 v\
-37800 c0,238d,2072,4400,4400,4400 h27800 c238d,0,4400,-2072,4400,-4400 v-378\
-00 c0,-238d,-2072,-4400,-4400,-4400 z M31beb,a445 c6cc,548,6cc,dd8,0,1320 c-\
-6cc,548,-11d1,548,-189d,0 c0,0,-1cdc,-162d,-68c5,-10cd c-6ec9,687,-a986,3c41\
-,-a986,3c41 c2584,1d27,4033,31e3,40cb,3259 c6cc,548,6cc,dd8,0,1320 c-2a6,20f\
-,-5f1,350,-95f,3c4 c-3bf,7e,-13040,2714,-133b6,2748 c-4e2,49,-9e5,-104,-da2,\
--3ec c-3c7,-2ef,-574,-6e2,-508,-ab9 c4a,-2a8,3234,-ece0,3267,-ee3f c6e,-2ee,\
-217,-5c5,4fc,-805 c6cc,-548,11d1,-548,189d,0 c37,2b,40d3,3260,40d3,3260 c0,0\
-,42,-48,be,-93 c4ced,-2ee9,1043b,-5fc2,1a715,2310 Me7cd,1c954 ca2da,-82d2,15\
-a28,-51fa,1a715,-2310 c7b,4b,be,93,be,93 c0,0,409c,-3235,40d3,-3260 c6cc,-54\
-8,11d1,-548,189d,0 c2e4,23f,48d,517,4fc,805 c33,15f,321c,eb96,3267,ee3f c6c,\
-3d6,-141,7c9,-508,ab9 c-3bc,2e7,-8bf,435,-da2,3ec c-375,-34,-12ff6,-26c9,-13\
-3b6,-2748 c-36e,-74,-6b9,-1b5,-95f,-3c4 c-6cc,-548,-6cc,-dd8,0,-1320 c97,-75\
-,1b47,-1532,40cb,-3259 c0,0,-3abc,-35b9,-a986,-3c41 c-4be8,-560,-68c5,10cd,-\
-68c5,10cd c-6cc,548,-11d1,548,-189d,0 c-6cc,-548,-6cc,-dd8,0,-1320 Me7cd,2f5\
-54 ca2da,-82d2,15a28,-51fa,1a715,-2310 c7b,4b,be,93,be,93 c0,0,409c,-3235,40\
-d3,-3260 c6cc,-548,11d1,-548,189d,0 c2e4,23f,48d,517,4fc,805 c33,15f,321c,eb\
-96,3267,ee3f c6c,3d6,-141,7c9,-508,ab9 c-3bc,2e7,-8bf,435,-da2,3ec c-375,-34\
-,-12ff6,-26c9,-133b6,-2748 c-36e,-74,-6b9,-1b5,-95f,-3c4 c-6cc,-548,-6cc,-dd\
-8,0,-1320 c97,-75,1b47,-1532,40cb,-3259 c0,0,-3abc,-35b9,-a986,-3c41 c-4be8,\
--560,-68c5,10cd,-68c5,10cd c-6cc,548,-11d1,548,-189d,0 c-6cc,-548,-6cc,-dd8,\
-0,-1320 z"));
+Tool.list.push(new Tool("History", "Mc400K c-238dK[4400M072[4400O400 v37800 \
+c0M38dM072O400O400O400 h27800 c238dKO400[2072O400[4400 v-37800 c0[238d[2072[\
+4400[4400[4400 z M31bebU445 c6ccP48QccXd8KL320 c-6ccP48[11d1P48[189dK c0K[1c\
+dc[162d[68c5[10cd c-6ec9Q87[a986Nc41[a986Nc41 c2584Ld27O033N1e3O0cbN259 c6cc\
+P48QccXd8KL320 c-2a6M0f[5f1N50[95fNc4 c-3bfRe[13040M714[133b6M748 c-4e2O9[9e\
+5[104[da2[3ec c-3c7[2ef[574[6e2[508[ab9 c4a[2a8N234[ece0N267[ee3f c6e[2eeM17\
+[5c5Ofc[805 c6cc[548L1d1[548L89dK c37MbO0d3N260O0d3N260 c0KO2[48Ve[93 c4ced[\
+2ee9L043b[5fc2La715M310 Me7cdLc954 ca2da[82d2L5a28[51faLa715[2310 c7bObVeT3V\
+eT3 c0KO09c[3235O0d3[3260 c6cc[548L1d1[548L89dK c2e4M3fO8dP17OfcS05 c33L5fN2\
+1cYb96N267Ye3f c6cNd6[141Rc9[508Ub9 c-3bcMe7[8bfO35[da2Nec c-375[34[12ff6[26\
+c9[133b6[2748 c-36e[74[6b9[1b5[95f[3c4 c-6cc[548[6cc[dd8K[1320 c97[75Lb47[15\
+32O0cb[3259 c0K[3abc[35b9[a986[3c41 c-4be8[560[68c5L0cd[68c5L0cd c-6ccP48[11\
+d1P48[189dK c-6cc[548[6cc[dd8K[1320 Me7cdMf554 ca2da[82d2L5a28[51faLa715[231\
+0 c7bObVeT3VeT3 c0KO09c[3235O0d3[3260 c6cc[548L1d1[548L89dK c2e4M3fO8dP17Ofc\
+S05 c33L5fN21cYb96N267Ye3f c6cNd6[141Rc9[508Ub9 c-3bcMe7[8bfO35[da2Nec c-375\
+[34[12ff6[26c9[133b6[2748 c-36e[74[6b9[1b5[95f[3c4 c-6cc[548[6cc[dd8K[1320 c\
+97[75Lb47[1532O0cb[3259 c0K[3abc[35b9[a986[3c41 c-4be8[560[68c5L0cd[68c5L0cd\
+ c-6ccP48[11d1P48[189dK c-6cc[548[6cc[dd8K[1320 z"));
 Tool.list.push(new Tool("Flip180", "M2c3a,2475 c0,-1420,1050,-2470,2470,-247\
 0 c4ef,0,9a3,fb,dee,2c1 c9a4,3fe,35d83,1662c,362b1,16900 cb51,62e,12ff,1232,\
 12ff,2000 c0,1420,-1050,2470,-2470,2470 c-5a3,0,-351a7,0,-35f70,0 c-1420,0,-\
@@ -4070,24 +4061,22 @@ function init(x, y) {
 }, function exec(x, y) {
   press(x, y);
 }, function destroy() {}));
-Tool.list.push(new Tool("Oldschool", "M105e7,3d210 c-3a97,3a97,-9997,3a97,-d\
-42f,0 c-3a97,-3a97,-3a97,-9997,0,-d42f l1b0b,-1b0b ld429,d429 z M803a,2adde \
-l7e92,-7e92 ld429,d429 l-7e8b,7e96 z M22c1b,101fd l8428,-8428 ld429,d429 l-8\
-420,842b z M3ecd6,eb15 l-3144,314e l-d430,-d42e l314a,-314a lcc78,-e09 ccdd,\
-0,174a,a6d,174a,174a z M696f,13e22 c-3391,-3391,-5e3f,-5e3f,-5e3f,-5e3f c-90\
-d,-90d,-90d,-17bb,0,-20c9 lb458,-b458 c90d,-90d,17bb,-90d,20c9,0 l318fa,318f\
-a c90d,90d,90d,17bb,0,20c9 l-b458,b458 c-90d,90d,-17bb,90d,-20c9,0 c0,0,-258\
-6,-2592,-5e74,-5e8c l2c8a,-2c8e ccd8,-cd8,cd8,-21ab,0,-2e83 c-cd8,-cd8,-21ab\
-,-cd8,-2e83,0 l-2c94,2c7b c-e96,-e99,-1de9,-1dee,-2dc4,-2dcb l492c,-48fb ccd\
-8,-cd8,cd8,-21ab,0,-2e83 c-cd8,-cd8,-21ab,-cd8,-2e83,0 l-491e,4903 c-f80,-f8\
-2,-1f4e,-1f51,-2f41,-2f44 l2c7b,-2c83 ccd8,-cd8,cd8,-21ab,0,-2e83 c-cd8,-cd8\
-,-21ab,-cd8,-2e83,0 l-2c89,2c74 c-f73,-f73,-1f2f,-1efc,-2e79,-2e46 l489f,-48\
-79 ccd8,-cd8,cd8,-21ab,0,-2e83 c-cd8,-cd8,-21ab,-cd8,-2e83,0 l-48ad,486b c-1\
-02a,-102a,-1ffb,-1ffb,-2f43,-2f43 l2c0c,-2bed ccd8,-cd8,cd8,-21ab,0,-2e83 c-\
-cd8,-cd8,-21ab,-cd8,-2e83,0 l-2c1a,2bde c-fd3,-fd3,-1eb7,-1eb7,-2c66,-2c66 l\
-4926,-4929 ccd8,-cd8,cd8,-21ab,0,-2e83 c-cd8,-cd8,-21ab,-cd8,-2e83,0 l-4934,\
-491a c-f12,-f12,-1f19,-1f19,-2f2f,-2f2f l2c80,-2caf ccd8,-cd8,cd8,-21ab,0,-2\
-e83 c-cd8,-cd8,-21ab,-cd8,-2e83,0 z"));
+Tool.list.push(new Tool("Oldschool", "M105e7Nd210 c-3a97Na97[9997Na97[d42fK \
+c-3a97[3a97[3a97[9997K[d42f l1b0b[1b0b ld429X429 z M803aMadde l7e92[7e92 ld4\
+29X429 l-7e8bRe96 z M22c1bL01fd l8428[8428 ld429X429 l-8420S42b z M3ecd6Yb15\
+ l-3144N14e l-d430[d42e l314a[314a lcc78[e09 ccddKL74aU6dL74aL74a z M696fL3e\
+22 c-3391[3391[5e3f[5e3f[5e3f[5e3f c-90d[90d[90d[17bbK[20c9 lb458[b458 c90d[\
+90dL7bb[90dM0c9K l318faN18fa c90dT0dT0dL7bbKM0c9 l-b458V458 c-90dT0d[17bbT0d\
+[20c9K c0K[2586[2592[5e74[5e8c l2c8a[2c8e ccd8[cd8Wd8[21abK[2e83 c-cd8[cd8[2\
+1ab[cd8[2e83K l-2c94Mc7b c-e96[e99[1de9[1dee[2dc4[2dcb l492c[48fb ccd8[cd8Wd\
+8[21abK[2e83 c-cd8[cd8[21ab[cd8[2e83K l-491eO903 c-f80[f82[1f4e[1f51[2f41[2f\
+44 l2c7b[2c83 ccd8[cd8Wd8[21abK[2e83 c-cd8[cd8[21ab[cd8[2e83K l-2c89Mc74 c-f\
+73[f73[1f2f[1efc[2e79[2e46 l489f[4879 ccd8[cd8Wd8[21abK[2e83 c-cd8[cd8[21ab[\
+cd8[2e83K l-48adO86b c-102a[102a[1ffb[1ffb[2f43[2f43 l2c0c[2bed ccd8[cd8Wd8[\
+21abK[2e83 c-cd8[cd8[21ab[cd8[2e83K l-2c1aMbde c-fd3[fd3[1eb7[1eb7[2c66[2c66\
+ l4926[4929 ccd8[cd8Wd8[21abK[2e83 c-cd8[cd8[21ab[cd8[2e83K l-4934O91a c-f12\
+[f12[1f19[1f19[2f2f[2f2f l2c80[2caf ccd8[cd8Wd8[21abK[2e83 c-cd8[cd8[21ab[cd\
+8[2e83K z"));
 Tool.list.push(new Tool("Select", "M4e18,29427 c212c,0,3c11,1ae4,3c11,3c11 l\
 113,311d c0,3ff4,33d8,73cc,73cc,73cc l30c6,bc c212c,0,3c11,1ae4,3c11,3c11 v1\
 19a c0,212c,-1ae4,3c11,-3c11,3c11 l-30c6,4b c-8c98,0,-fe92,-71f9,-fe92,-fe92\
@@ -4221,27 +4210,24 @@ ca3 c-3865,0,-5e74,2d91,-5e74,65c7 c0,3836,260e,65c7,5e74,65c7 ce3c,0,1b91,-\
   ship.selection.length ? Edit.select(ship, []) : Edit.select(ship);
   render();
 })));
-Tool.list.push(new Tool("Expand", "M668c,26001 c7d2,-1815,1e73,-297e,3924,-2\
-97e h119a c212c,0,3c11,1ae4,3c11,3c11 l113,311d c0,3ff4,33d8,73cc,73cc,73cc \
-l30c6,bc c212c,0,3c11,1ae4,3c11,3c11 v119a c0,19e8,-1067,2ffc,-2764,386a l-1\
-5c6b,62e9 c-487,11e,-943,1b6,-e22,1b6 c-2068,0,-3aae,-1a45,-3aae,-3aae c0,-5\
-3a,af,-a4c,1f7,-f1f z M10249,38e90 c-3f09,-1946,-719d,-4b08,-8bf8,-8983 l-37\
-e8,c102 lc3e0,-377f z M1a37c,67ce c1815,7d2,297e,1e73,297e,3924 v119a c0,212\
-c,-1ae4,3c11,-3c11,3c11 l-311d,113 c-3ff4,0,-73cc,33d8,-73cc,73cc l-bc,30c6 \
-c0,212c,-1ae4,3c11,-3c11,3c11 h-119a c-19e8,0,-2ffc,-1067,-386a,-2764 l-62e9\
-,-15c6b c-11e,-487,-1b6,-943,-1b6,-e22 c0,-2068,1a45,-3aae,3aae,-3aae c53a,0\
-,a4c,af,f1f,1f7 z M74ed,1038b c1946,-3f09,4b08,-719d,8983,-8bf8 l-c102,-37e8\
- l377f,c3e0 z M39baf,1a4be c-7d2,1815,-1e73,297e,-3924,297e h-119a c-212c,0,\
--3c11,-1ae4,-3c11,-3c11 l-113,-311d c0,-3ff4,-33d8,-73cc,-73cc,-73cc l-30c6,\
--bc c-212c,0,-3c11,-1ae4,-3c11,-3c11 v-119a c0,-19e8,1067,-2ffc,2764,-386a l\
-15c6b,-62e9 c487,-11e,943,-1b6,e22,-1b6 c2068,0,3aae,1a45,3aae,3aae c0,53a,-\
-af,a4c,-1f7,f1f z M2fff2,762e c3f09,1946,719d,4b08,8bf8,8983 l37e8,-c102 l-c\
-3e0,377f z M25ebf,39cf0 c-1815,-7d2,-297e,-1e73,-297e,-3924 v-119a c0,-212c,\
-1ae4,-3c11,3c11,-3c11 l311d,-113 c3ff4,0,73cc,-33d8,73cc,-73cc lbc,-30c6 c0,\
--212c,1ae4,-3c11,3c11,-3c11 h119a c19e8,0,2ffc,1067,386a,2764 l62e9,15c6b c1\
-1e,487,1b6,943,1b6,e22 c0,2068,-1a45,3aae,-3aae,3aae c-53a,0,-a4c,-af,-f1f,-\
-1f7 z M38d4e,30133 c-1946,3f09,-4b08,719d,-8983,8bf8 lc102,37e8 l-377f,-c3e0\
- z", Tool.selectAllInit));
+Tool.list.push(new Tool("Expand", "M668cM6001 c7d2[1815Le73[297eN924[297e h1\
+19a c212cKNc11Lae4Nc11Nc11 l113N11d c0Nff4N3d8R3ccR3ccR3cc l30c6Vc c212cKNc1\
+1Lae4Nc11Nc11 v119a c0L9e8[1067Mffc[2764N86a l-15c6bQ2e9 c-487L1e[943Lb6[e22\
+Lb6 c-2068K[3aae[1a45[3aae[3aae c0[53aUf[a4cLf7[f1f z M10249N8e90 c-3f09[194\
+6[719d[4b08[8bf8[8983 l-37e8W102 lc3e0[377f z M1a37cQ7ce c1815Rd2M97eLe73M97\
+eN924 v119a c0M12c[1ae4Nc11[3c11Nc11 l-311dL13 c-3ff4K[73ccN3d8[73ccR3cc l-b\
+cN0c6 c0M12c[1ae4Nc11[3c11Nc11 h-119a c-19e8K[2ffc[1067[386a[2764 l-62e9[15c\
+6b c-11e[487[1b6[943[1b6[e22 c0[2068La45[3aaeNaae[3aae c53aKU4cUfZ1fLf7 z M7\
+4edL038b c1946[3f09Ob08[719dS983[8bf8 l-c102[37e8 l377fW3e0 z M39bafLa4be c-\
+7d2L815[1e73M97e[3924M97e h-119a c-212cK[3c11[1ae4[3c11[3c11 l-113[311d c0[3\
+ff4[33d8[73cc[73cc[73cc l-30c6[bc c-212cK[3c11[1ae4[3c11[3c11 v-119a c0[19e8\
+L067[2ffcM764[386a l15c6b[62e9 c487[11eT43[1b6Y22[1b6 c2068KNaaeLa45NaaeNaae\
+ c0P3a[afU4c[1f7Z1f z M2fff2R62e c3f09L946R19dOb08Sbf8S983 l37e8[c102 l-c3e0\
+N77f z M25ebfN9cf0 c-1815[7d2[297e[1e73[297e[3924 v-119a c0[212cLae4[3c11Nc1\
+1[3c11 l311d[113 c3ff4KR3cc[33d8R3cc[73cc lbc[30c6 c0[212cLae4[3c11Nc11[3c11\
+ h119a c19e8KMffcL067N86aM764 l62e9L5c6b c11eO87Lb6T43Lb6Y22 c0M068[1a45Naae\
+[3aaeNaae c-53aK[a4c[af[f1f[1f7 z M38d4eN0133 c-1946Nf09[4b08R19d[8983Sbf8 l\
+c102N7e8 l-377f[c3e0 z", Tool.selectAllInit));
 // Tool.list.push(new Tool"Inventory2.0"), "M21138,ddb7 c405c,0,198d6,0,198d6
 /** @TODO make inventory openable with single long */
 Tool.list.push(new Tool("Toad", "M21138,ddb7 c405c,0,198d6,0,198d6,0 c2f6d,0\
@@ -4379,6 +4365,19 @@ Tool.Tab.addItem("Load", function setup(tab, _x, _y) {
 /\$ins;/g, " c-15a4,0,-272f,118b,-272f,272f v9005 c0,15a4,118b,272f,272f,272\
 f h8e1d c15a4,0,272f,-118b,272f,-272f v-9005 c0,-15a4,-118b,-272f,-272f,-272\
 f z"));
+Tool.list.push(new Tool("Trackpad", "M3aa11Ud53 c2f6dKP5dfM672P5dfP5df v201f\
+e c0Mf6d[2672P5df[55dfP5df l-35423[2f4 c-2f6dK[55df[2672[55df[55df c0KK[18e0\
+8K[1d5b1 c0[1544K[295eK[295e c0[2f6dM672[55dfP5df[55df z M3edfM8846 c24KL58a\
+0KLa549K cbf0KL2d7S02L2d7L455 c2M7afSRc18SS1c3 c0XceV31L900L900L900 cdceKL90\
+0[b31L900[1900 c0[1dK[5f74K[8138 c0[ef9Rfd[14d6L1ed[14e1 cc067KL85f1KL861cK \
+cdceKL900[b31L900[1900 c0[dce[b31[1900[1900[1900 c-57K[381dcK[38233K c-dceK[\
+1900V31[1900L900 c0XceV31L900L900L900 z", function init(_x, _y) {
+  var tool = Tool.get("Trackpad"), mode = juhus.get("wheelScore") > 31;
+  juhus.set("wheelScore", (mode = !mode) ? 32 : 0);
+  tool && (tool.color = mode ?
+    Editor.highlightGreen :
+    Editor.highlightRed);
+}));
  
 // db3 styled icon (cardboard box)
 // https://www.flaticon.com/free-icon/package_7625482?term=time+product&page=2&position=30&origin=search&related_id=7625482
@@ -5748,7 +5747,6 @@ var rend_backgHangar = F, init_started = false;
       console.error(xhr.responseText ? e : "xhr empty response0x1");
     }
     xhr.onreadystatechange = null;
-    Tool.loadBlueprints();
   };
   xhr.send();
 }();
@@ -6430,6 +6428,7 @@ init = function loadedEditorInit() {
       clean.push(i);
   Edit.applyCommand(ship, ship.setSelected, clean);
   Edit.remove(ship);
+  Edit.applyCommand(ship, ship.setSelected, []);
   rend_collisions = true;
   (DefaultUI.blockBars[0] || []).push(Tool.get("Stats"),
     Tool.get("SelectAll"), Tool.get("Expand"), Tool.get("Inventory"));

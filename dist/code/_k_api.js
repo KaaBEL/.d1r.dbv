@@ -2,7 +2,7 @@
 /// <reference path="./editor.html.ts" />
 "use strict";
 /** @readonly */
-var version__k_api_js = "v.0.2.48";
+var version__k_api_js = "v.0.2.50";
 /** 3h_ @TODO check @see {Actions.API_VERSION} */
 /** @typedef {HTMLElementTagNameMap} N @overload @returns {HTMLDivElement} */
 /** @template {keyof N} K @overload @param {K} e @returns {N[K]} */
@@ -713,7 +713,8 @@ Actions.init = function (root, options) {
     if (ev.target !== state.target && state.target)
       return;
     test_debug &&
-      console.log("onwheel t [dY|wD] sc ...[]=", +new Date / 10 | 0,
+      console.log((ev.ctrlKey ? "onwheel" : "onpinch") +
+      " t [dY|wD] sc ...[]=", +new Date / 10 | 0,
         ("deltaY" in ev ? ev.deltaY : -ev.wheelDelta) || 0, sc,
         ["X Y Z Mode X Y ".split(" ").map(function (e, i) {
           var key = (i > 3 ? "wheelDelta" : "delta") + e;
@@ -723,7 +724,9 @@ Actions.init = function (root, options) {
     // why? well... there's no F-ing js standard for touch/trackpads
     if ("wheelDelta" in ev) {
       var x = "wheelDeltaX" in ev ? ev.wheelDeltaX : UDF;
-      if (!x && state.wheelScore < 32) {
+      if (!x && state.wheelScore < 32 || ev.ctrlKey) {
+        if (state.wheelScore > 31)
+          ev.cancelable && ev.preventDefault();
         var delta = -ev.wheelDelta;
       } else {
         state.wheelScore = 32;
@@ -734,8 +737,6 @@ Actions.init = function (root, options) {
           (typeof y == "number" ? y || 0 : ev.deltaY ? +ev.deltaY : 0);
         return render();
       }
-      if (state.wheelScore > 31 && ev instanceof WheelEvent)
-        ev.cancelable && ev.preventDefault();
     } else
       delta = ev.deltaY;
     var canvas = state.target instanceof HTMLCanvasElement ?

@@ -1,7 +1,7 @@
 /// <reference path="editor.js"/>
 "use strict";
 /** @readonly *///@ts-expect-error
-var version_alphalunar_js = "v.0.2.44";
+var version_alphalunar_js = "v.0.2.50";
 var test_ship = {"name":"Starter Droneboi","gameVersion":[],"dateTime":"05.05.2024 21:12:18","blocks":[{"internalName":"__placeholder856__","position":[0,-9,-52],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-9,-50],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-9,-48],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},
 {"internalName":"__placeholder856__","position":[0,-9,-46],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-9,-44],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-9,-42],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-9,-40],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},
 {"internalName":"__placeholder856__","position":[0,-9,-38],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-11,-52],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-11,-50],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-11,-48],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-11,-46],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},{"internalName":"__placeholder856__","position":[0,-11,-44],"rotation":[0,false,0],"properties":{"color":"Station Floor 1","control":[],"nodeIndex":[],"weldGroup":0}},
@@ -171,7 +171,14 @@ var test_ship = {"name":"Starter Droneboi","gameVersion":[],"dateTime":"05.05.20
 {"internalName":"__placeholder855__","position":[0,-15,-52],"rotation":[0,false,0],"properties":{"color":"White","nodeIndex":[],"control":[]}},{"internalName":"__placeholder855__","position":[0,-23,-44],"rotation":[0,false,0],"properties":{"color":"White","nodeIndex":[],"control":[]}},{"internalName":"__placeholder855__","position":[0,-21,-46],"rotation":[0,false,0],"properties":{"color":"White","nodeIndex":[],"control":[]}},{"internalName":"__placeholder855__","position":[0,-19,-48],"rotation":[0,false,0],"properties":{"color":"White","nodeIndex":[],"control":[]}},{"internalName":"__placeholder855__","position":[0,-25,-42],"rotation":[0,false,0],"properties":{"color":"White","nodeIndex":[],"control":[]}},{"internalName":"__placeholder844__","position":[0,3,-36],"rotation":[0,false,0],"properties":{"color":"Station Floor 0","nodeIndex":[],"control":[]}},{"internalName":"__placeholder847__","position":[0,15,-44],"rotation":[0,false,1],"properties":{"color":null,"nodeIndex":[],"control":[]}},
 {"internalName":"__placeholder847__","position":[0,15,-38],"rotation":[0,false,3],"properties":{"color":null,"nodeIndex":[],"control":[]}},{"internalName":"__placeholder849__","position":[0,15,-42],"rotation":[0,false,1],"properties":{"color":null,"nodeIndex":[],"control":[]}},{"internalName":"__placeholder849__","position":[0,15,-40],"rotation":[0,false,3],"properties":{"color":null,"nodeIndex":[],"control":[]}},{"internalName":"__placeholder847__","position":[0,3,-36],"rotation":[0,false,2],"properties":{"color":null,"nodeIndex":[],"control":[]}},{"internalName":"__placeholder847__","position":[0,-3,-36],"rotation":[0,false,0],"properties":{"color":null,"nodeIndex":[],"control":[]}},{"internalName":"__placeholder849__","position":[0,1,-36],"rotation":[0,false,2],"properties":{"color":null,"nodeIndex":[],"control":[]}},
 {"internalName":"__placeholder849__","position":[0,-1,-36],"rotation":[0,false,0],"properties":{"color":null,"nodeIndex":[],"control":[]}},{"internalName":"__placeholder850__","position":[0,29,-24],"rotation":[0,false,3],"properties":{"color":null,"nodeIndex":[],"control":[]}},{"internalName":"__placeholder850__","position":[0,-29,-30],"rotation":[0,false,1],"properties":{"color":null,"nodeIndex":[],"control":[]}}],"prop":null};
-backgHangarInit.ready++ && (function () {
+if (typeof Ship != "function") {
+  var d1r = require("./code.js");
+  console.info("initialized code.js " + d1r);
+  for (var p in d1r)
+    globalThis[p] = d1r[p];
+} else if (typeof global != "undefined")
+  console.log(typeof Ship + " " + Ship);
+typeof backgHangarInit != "undefined" && backgHangarInit.ready++ && (function () {
   var backgSecondary = rend_background,
     hgw = 544, hgh = 654;
   rend_background = F;
@@ -198,6 +205,19 @@ backgHangarInit.ready++ && (function () {
       sc * hgw / 8, sc * hgh / 8);
   };
 });
+if (typeof F != "function")
+  var UDF = void 0, F = function () {}, OC = function () {
+    return {};
+  }, OP = Object.prototype.hasOwnProperty;
+if (typeof Command == "undefined")
+  var Command = {push: F};
+if (typeof Tool == "undefined")
+  var Tool = {list: [], loadBlueprints: F};
+if (typeof DefaultUI == "undefined")
+  var DefaultUI = {blockBars: [], setSelectedTile: F};
+if (typeof render != "function")
+  var render = F;
+
 Command.push("Evil Addon", function (items, collapsed) {
   var out = EL("div"), lastTexted = +Date(), tO = 0;
   out.style.color = "#ccc";
@@ -319,6 +339,8 @@ Command.push("Evil Addon", function (items, collapsed) {
 }, "Gives access to eval, or shows console warns, logs, and errors if disabl\
 ed.");
 setTimeout(function () {
+  if (typeof document != "object")
+    return;
   var ch = (document.querySelector("#commandsTab .content") || EL()).childNodes;
   var regRes = /[?&]debug_feature=([^&]+)/.exec(location.href) || [];
   var search = regRes[1] ?
@@ -497,4 +519,15 @@ function devt_compare_ships(origin, change) {
 };
 /** @type {FileSystemFileHandle[]} */
 devt_compare_ships.files = [];
-document.head.querySelector("link[rel=\"icon\"]").href = "./favicon.png";
+
+if (typeof document != "undefined")
+  document.head.querySelector("link[rel=\"icon\"]").href = "./favicon.png";
+
+//@ts-expect-error exporting but not exports weird stuff
+var api = typeof module == "undefined" ? {} : module.exports;
+api.version_alphalunar_js = version_alphalunar_js;
+api.test_ship = test_ship;
+api.devt_compare_ships = devt_compare_ships;
+if (typeof d1r == "object")
+  for (var p in d1r)
+    api[p] = d1r[p];

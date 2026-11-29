@@ -1,15 +1,35 @@
-<!-- v.0.2.48 -->
-.d1r and .dbv are file extensions of the two main file formats which DroneBoi Vehicles Editor was based on, howerver .mssss file format for Modular Spaceships gets more support as of June 2026.  
-DBV (Droneboi vehicle) are game files for creations of Droneboi: Conquest game,  
-.D1R file extension (Drobo1Realm, which doesn't exist) is proposed modular file format for compressing droneboi like games space ship creations into binary data, uint8 byte array, inspired by PNG format. Possibly implemented as a network protocol with tooling and support to aid in multiplayer challenges, just like it was actively 'maintained' relativly to its usage.  
+<!-- v.0.2.50 -->
+.d1r and .dbv are file extensions of the two main file formats which
+DroneBoi Vehicles Editor was based on, howerver .mssss file format for
+Modular Spaceships gets more support as of June 2026.  
+DBV (Droneboi vehicle) are game files for creations of Droneboi:
+Conquest game,  
+.D1R file extension (Drobo1Realm, which doesn't exist) is proposed
+modular file format for compressing droneboi like games space ship
+creations into binary data, uint8 byte array, inspired by PNG format.
+Possibly implemented as a network protocol with tooling and support to
+aid in multiplayer challenges, just like it was actively 'maintained'
+relativly to its usage.  
 
-You can now read about the codebase in [MODDING.md](https://github.com/KaaBEL/.d1r.dbv/blob/main/MODDING.md), or let me know (on Discord or) by creating issue in case you are interested in custom modification of editor or contributing to the project. 
+You can now read about the codebase in
+[MODDING.md](https://github.com/KaaBEL/.d1r.dbv/blob/main/MODDING.md),
+or let me know (on Discord or) by creating issue in case you are
+interested in custom modification of editor or contributing to the project.
 
 ## Currently in progress:
 ### Fixing DBVE
-The active development of the editor has ended, however the updates have not ended yet, like MODDING.md addition. If you have some specific request, I might even implement new feature. Especially if it is about fixing or updating/degrading game version of ships/drones/vehicles.
+The active development of the editor has ended, however the updates
+have not ended yet, like MODDING.md addition. If you have some specific
+request, I might even implement new feature. Especially if it is about
+fixing or updating/degrading game version of ships/drones/vehicles.
+(Yes, this is called DBVE's death, I don't expect any more update in
+very long time, type editor +1 in chat if you're interested in more
+content).
 
-The acronym is DBVE because this tool started in Droneboi community presented as an .DBV Editor. For consistency this acronym now remains as the most recognized short name for this project despite not supporting Droneboi games actively anymore.
+The acronym is DBVE because this tool started in Droneboi community
+presented as an .DBV Editor. For consistency this acronym now remains
+as the most recognized short name for this project despite not
+supporting Droneboi games actively anymore.
 
 ### Advanced editor features for DBVE
 `Edit: Edit: This is so outdated for quite some time...`  
@@ -83,6 +103,22 @@ https://discord.com/channels/749233290241769473/1138220708762243072/113822070876
 bullet points: `-` mentioned in a suggestion, `+` made up by me,
 `?` optional additional feature, `(future:...)` unrelated to advanced
 editor features updates  
+
+# DBVE contributors
+Thanks to EnganK for Modular Spaceships and Thanks to Beau for
+Deltarealm, Droneboi, Hardspace and Droneboi: Conquest (and prior
+releases) that DBVE is made for.
+
+Thanks to the contributors:
+- KKJKJH for blocks texture sources and feedback<!-- <br/>- Larmbs almost became the code contributor -->
+- Brothernova for being the alpha tester
+- EnganK for consulting UI and fueling development
+
+Also thank to cacat9999 for sharing block capacity/use stats from source
+code in Discord, Senkl writing about DBVE in The Frozen Chronicles,
+Toasty for collaboration on workshop webpage and other, thawzin for
+consultnig UI, you all for using DBVE, your feedback,
+and db/MS suggestions to take inspiration from.
 
 # Official Haters list
 - [Victheclone](https://discord.com/channels/749233290241769473/757998800366338111/1298041035968086097)  
